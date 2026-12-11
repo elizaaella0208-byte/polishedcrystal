@@ -1,3 +1,5 @@
+if DEF(DEBUG)
+        call BATTLETYPE_DEXNAV_DEBUG
 dexnav_ChooseWildEncounter:
     farcall SetBadgeBaseLevel
     ld a, [wTimeOfDay]
