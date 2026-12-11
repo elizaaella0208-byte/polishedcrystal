@@ -751,3 +751,7 @@ INCLUDE "engine/text/weekday.asm"
 SECTION "Text decoder", ROMX
 
 INCLUDE "engine/text/compressed_text.asm"
+
+SECTION "DexNav", ROMX
+
+INCLUDE "engine/dexnav/dexnav.asm"

@@ -11,3 +11,5 @@ endc
         call .try
         ret z
         ld a, NITE
+    .try
+        call DexNav_GetSlotTable
