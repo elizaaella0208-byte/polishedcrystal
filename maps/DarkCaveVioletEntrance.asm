@@ -2,6 +2,7 @@ DarkCaveVioletEntrance_MapScriptHeader:
 	def_scene_scripts
 	scene_const SCENE_DARKCAVEVIOLETENTRANCE_FALKNER
 	scene_const SCENE_DARKCAVEVIOLETENTRANCE_NOOP
+	scene_const SCENE_DARKCAVEVIOLETENTRANCE_TEAM_ROCKET
 
 	def_callbacks
 
@@ -12,11 +13,13 @@ DarkCaveVioletEntrance_MapScriptHeader:
 
 	def_coord_events
 	coord_event  6,  2, SCENE_DARKCAVEVIOLETENTRANCE_FALKNER, DarkCaveVioletEntranceFalknerTrigger
+    coord_event  6,  2, SCENE_DARKCAVEVIOLETENTRANCE_FALKNER, DarkCaveVioletEntranceTeamRocketTrigger
 
 	def_bg_events
 	bg_event 26,  3, BGEVENT_ITEM + ELIXIR, EVENT_DARK_CAVE_VIOLET_ENTRANCE_HIDDEN_ELIXIR
 
 	def_object_events
+	object_event 11, 2, SPRITE_TEAM_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, EVENT_DARK_CAVE_TEAM_ROCKET
 	pokemon_event 10, 2, URSARING, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_BROWN, ClearText, EVENT_DARK_CAVE_URSARING
 	object_event  9,  2, SPRITE_PIDGEOTTO_SIDE, SPRITEMOVEDATA_POKEMON, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_DARK_CAVE_PIDGEOTTO
 	object_event  8,  2, SPRITE_FALKNER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_DARK_CAVE_FALKNER
@@ -33,6 +36,16 @@ DarkCaveVioletEntrance_MapScriptHeader:
 	const DARKCAVEVIOLETENTRANCE_URSARING
 	const DARKCAVEVIOLETENTRANCE_PIDGEOTTO
 	const DARKCAVEVIOLETENTRANCE_FALKNER
+	const DARKCAVE_TEAM_ROCKET
+
+DarkCaveVioletEntranceTeamRocketTrigger:
+    waitsfx
+	checkdarkness
+	iftruefwd .Dark
+	scall .BeatUrsaring
+	opentext
+	writetext NOGOTODARKCAVE
+
 
 DarkCaveVioletEntranceFalknerTrigger:
 	waitsfx
