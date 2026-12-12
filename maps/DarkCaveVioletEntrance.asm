@@ -154,6 +154,11 @@ DarkCaveVioletEntranceFalknerDarkIntroText:
 	cont "pitch darkness."
 	prompt
 
+NOGOTODARKCAVE:
+    text "no go to"
+    line "dark cave!"
+    done
+
 DarkCaveVioletEntranceFalknerExplanationText:
 	text "I'm Falkner, the"
 	line "Violet #mon"
